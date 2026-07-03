@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/docs/">
+    <File Path="Architecture.md" />
+    <File Path="Roadmap.md" />
+  </Folder>
+  <Folder Name="/docs/diagrams/" />
+  <Folder Name="/docs/screenshots/" />
+  <Project Path="IncidentIQ.Api/IncidentIQ.Api.csproj" />
+  <Project Path="IncidentIQ.Core/IncidentIQ.Core.csproj" />
+  <Project Path="IncidentIQ.Infrastructure/IncidentIQ.Infrastructure.csproj" />
+</Solution>
