@@ -1,17 +1,36 @@
+using Microsoft.SemanticKernel;
+using IncidentIQ.Core.Configuration;
+using IncidentIQ.Core.Interfaces;
+using IncidentIQ.Infrastructure.AI.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+builder.Services.Configure<AzureOpenAIOptions>(builder.Configuration.GetSection("AzureOpenAI"));
+builder.Services.Configure<AIOptions>(builder.Configuration.GetSection("AI"));
+
+AzureOpenAIOptions azureOpenAIOptions = new();
+builder.Configuration.GetSection("AzureOpenAI").Bind(azureOpenAIOptions);
+
+builder.Services.AddAzureOpenAIChatCompletion(deploymentName: azureOpenAIOptions.DeploymentName ?? string.Empty, 
+                                                endpoint: azureOpenAIOptions.Endpoint ?? string.Empty, 
+                                                apiKey: azureOpenAIOptions.ApiKey ?? string.Empty);
+
+builder.Services.AddScoped<IAIService, AIService>();
 
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
 
 app.UseHttpsRedirection();

@@ -6,3 +6,6 @@
 /IncidentIQ.Api/obj
 /IncidentIQ.Core/obj
 /IncidentIQ.Infrastructure/obj
+/IncidentIQ.Api/bin/Debug/net10.0
+/IncidentIQ.Core/bin/Debug/net10.0
+/IncidentIQ.Infrastructure/bin/Debug/net10.0
