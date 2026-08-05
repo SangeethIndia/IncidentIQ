@@ -1,5 +1,7 @@
-﻿using IncidentIQ.Core.Interfaces;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.SemanticKernel;
+using IncidentIQ.Core.Interfaces;
+using IncidentIQ.Infrastructure.AI.Plugins;
 
 namespace IncidentIQ.Api.Controllers
 {
