@@ -1,7 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.SemanticKernel;
 using IncidentIQ.Core.Interfaces;
-using IncidentIQ.Infrastructure.AI.Plugins;
 
 namespace IncidentIQ.Api.Controllers
 {
@@ -17,9 +15,9 @@ namespace IncidentIQ.Api.Controllers
         }
 
         [HttpGet("chat-completion")]
-        public async Task<IActionResult> GetChatCompletionResponse(string prompt)
+        public async Task<IActionResult> GetChatCompletionResponse(string conversationId, string prompt)
         {
-            var response = await _aiService.AskAsync(prompt);
+            var response = await _aiService.AskAsync(conversationId, prompt);
             return Ok(response);
         }
     }

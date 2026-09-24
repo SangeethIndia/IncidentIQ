@@ -3,6 +3,7 @@ using IncidentIQ.Core.Configuration;
 using IncidentIQ.Core.Interfaces;
 using IncidentIQ.Infrastructure.AI.Services;
 using IncidentIQ.Infrastructure.AI.Plugins;
+using IncidentIQ.Infrastructure.AI.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,13 +20,16 @@ builder.Services.Configure<AIOptions>(builder.Configuration.GetSection("AI"));
 AzureOpenAIOptions azureOpenAIOptions = new();
 builder.Configuration.GetSection("AzureOpenAI").Bind(azureOpenAIOptions);
 
-builder.Services.AddKernel();
+builder.Services.AddKernel().Plugins
+                .AddFromType<StatisticsPlugin>()
+                .AddFromType<SearchReportsPlugin>()
+                .AddFromType<PredictIncidentsPlugin>();
 
 builder.Services.AddAzureOpenAIChatCompletion(deploymentName: azureOpenAIOptions.DeploymentName ?? string.Empty, 
                                                 endpoint: azureOpenAIOptions.Endpoint ?? string.Empty, 
                                                 apiKey: azureOpenAIOptions.ApiKey ?? string.Empty);
 
-builder.Services.AddScoped<StatisticsPlugin>();
+builder.Services.AddSingleton<IConversationStore, InMemoryConversationStore>();
 builder.Services.AddScoped<IAIService, AIService>();
 
 var app = builder.Build();

@@ -2,6 +2,6 @@
 {
     public interface IAIService
     {
-        Task<string> AskAsync(string prompt);
+        Task<string> AskAsync(string conversationId, string prompt);
     }
 }
